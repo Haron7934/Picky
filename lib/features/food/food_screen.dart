@@ -155,7 +155,7 @@ class _FoodScreenState extends State<FoodScreen> {
               ),
               child: Column(
                 children: [
-                  const Text('TODAY\\'S PICK',
+                  const Text("TODAY'S PICK",
                       style: TextStyle(color: Color(0xFFFFDF45))),
                   const SizedBox(height: 20),
                   Text(

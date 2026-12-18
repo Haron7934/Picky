@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/picky_theme.dart';
 import '../category/category_screen.dart';
-
+import '../food/food_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
@@ -120,7 +120,7 @@ class HomeScreen extends StatelessWidget {
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => CategoryScreen(
+                          builder: (_) => index == 0 ? const FoodScreen() : CategoryScreen(
                             title: item.title,
                             emoji: item.emoji,
                             isEnglish: isEnglish,

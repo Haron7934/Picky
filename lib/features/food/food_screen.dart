@@ -13,7 +13,8 @@ class _FoodScreenState extends State<FoodScreen> {
   String country = 'KR';
   String category = 'ALL';
   String? result;
-
+List<String> remainingFoods = [];
+List<String> sourceFoods = [];
   final random = Random();
 
   final Map<String, Map<String, List<String>>> foods = {
@@ -67,13 +68,27 @@ class _FoodScreenState extends State<FoodScreen> {
     };
     return labels[category] ?? category;
   }
+void pickFood() {
+  final options = foods[country]?[category] ?? foods[country]!['ALL']!;
 
-  void pickFood() {
-    final options = foods[country]?[category] ?? foods[country]!['ALL']!;
-    setState(() {
-      result = options[random.nextInt(options.length)];
-    });
-  }
+  setState(() {
+    if (sourceFoods.length != options.length ||
+        !sourceFoods.toSet().containsAll(options) ||
+        !options.toSet().containsAll(sourceFoods)) {
+      sourceFoods = List<String>.from(options);
+      remainingFoods = List<String>.from(options);
+    }
+
+    if (remainingFoods.isEmpty) {
+      remainingFoods = List<String>.from(options);
+    }
+
+    final index = random.nextInt(remainingFoods.length);
+    result = remainingFoods.removeAt(index);
+  });
+}
+  
+  
 
   @override
   Widget build(BuildContext context) {

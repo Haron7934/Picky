@@ -24,6 +24,18 @@ List<String> sourceFoods = [];
       'CHINESE': ['짜장면', '짬뽕', '탕수육', '마라탕'],
       'JAPANESE': ['초밥', '라멘', '돈까스', '우동'],
       'WESTERN': ['피자', '파스타', '햄버거', '스테이크'],
+      'SNACK': [
+  '떡볶이 + 순대 + 튀김',
+  '떡볶이 + 김밥',
+  '로제떡볶이 + 주먹밥',
+  '라볶이 + 김말이',
+  '김밥 + 라면',
+  '쫄면 + 군만두',
+  '돈까스 + 쫄면',
+  '길거리토스트',
+  '불고기버거 세트',
+  '후라이드치킨 + 감자튀김'
+],
     },
     'US': {
       'ALL': ['Burger', 'Pizza', 'Tacos', 'BBQ Ribs', 'Fried Chicken', 'Hot Dog'],
@@ -50,7 +62,7 @@ List<String> sourceFoods = [];
   };
 
   final Map<String, List<String>> categories = {
-    'KR': ['ALL', 'KOREAN', 'CHINESE', 'JAPANESE', 'WESTERN'],
+    'KR': ['ALL', 'KOREAN', 'CHINESE', 'JAPANESE', 'WESTERN', 'SNACK'],
     'US': ['ALL', 'LOCAL', 'GLOBAL'],
     'JP': ['ALL', 'LOCAL', 'GLOBAL'],
     'IT': ['ALL', 'LOCAL', 'GLOBAL'],
@@ -63,6 +75,7 @@ List<String> sourceFoods = [];
       'CHINESE': '중식',
       'JAPANESE': '일식',
       'WESTERN': '양식',
+      'SNACK': '분식·패스트푸드',
       'LOCAL': '현지 음식',
       'GLOBAL': '세계 음식',
     };

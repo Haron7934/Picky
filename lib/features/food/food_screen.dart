@@ -82,7 +82,13 @@ List<String> sourceFoods = [];
     return labels[category] ?? category;
   }
 void pickFood() {
-  final options = foods[country]?[category] ?? foods[country]!['ALL']!;
+  final options = category == 'ALL'
+    ? foods[country]!.entries
+        .where((entry) => entry.key != 'ALL')
+        .expand((entry) => entry.value)
+        .toSet()
+        .toList()
+    : foods[country]?[category] ?? [];
 
   setState(() {
     if (sourceFoods.length != options.length ||

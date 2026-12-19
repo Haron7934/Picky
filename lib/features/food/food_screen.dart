@@ -77,7 +77,7 @@ List<String> sourceFoods = [];
       'WESTERN': '양식',
       'SNACK': '분식·패스트푸드',
       'LOCAL': '현지 음식',
-      'GLOBAL': '세계 음식',
+      'GLOBAL': '분식·패스트푸드',
     };
     return labels[category] ?? category;
   }
